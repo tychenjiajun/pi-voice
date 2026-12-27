@@ -43,7 +43,7 @@ export function onboardingHeader(
   const compactContext = `${step} of ${total}`;
   return {
     invalidate() {},
-    render(width: number): string[] {
+    render(width: number): readonly string[] {
       const innerWidth = Math.max(1, width - PANEL_PADDING * 2);
       const titleWidth = visibleWidth(title);
       const contextWidth = visibleWidth(context);
@@ -148,7 +148,7 @@ export class DownloadPanel {
     this.spinner.setMessage(state.message);
   }
 
-  render(width: number, maxRows = Infinity): string[] {
+  render(width: number, maxRows = Infinity): readonly string[] {
     const { model, downloaded, total } = this.state;
     const text = (value: string) => new Text(value, PANEL_PADDING, 0).render(width);
     const ratio = total > 0 ? Math.max(0, Math.min(1, downloaded / total)) : 0;

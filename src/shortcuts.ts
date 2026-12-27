@@ -112,7 +112,7 @@ export function createShortcutPicker(
   return {
     wantsKeyRelease: false,
 
-    render(width: number): string[] {
+    render(width: number): readonly string[] {
       return container.render(width).map((line) => truncateToWidth(line, width, ""));
     },
 

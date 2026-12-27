@@ -78,7 +78,7 @@ export class ModelRatingsHelp implements Component {
 
   invalidate(): void { this.markdown?.invalidate(); }
 
-  render(width: number): string[] {
+  render(width: number): readonly string[] {
     if (width < 1 || !this.markdown) return [];
     const budget = Math.max(1, paneRowBudget(this.tui) ?? 24);
     const row = (text: string) => truncateToWidth(`${" ".repeat(PANEL_PADDING)}${text}`, width, "");

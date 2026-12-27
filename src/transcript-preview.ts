@@ -20,7 +20,7 @@ export class TranscriptPreview {
 
   invalidate(): void { this.text.invalidate(); }
 
-  render(width: number, height: number, muted: (text: string) => string): string[] {
+  render(width: number, height: number, muted: (text: string) => string): readonly string[] {
     const rows = Math.max(1, height);
     const lines = this.content ? this.text.render(width) : [" ".repeat(width)];
     this.lineCount = lines.length;

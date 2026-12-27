@@ -105,7 +105,7 @@ export class TryItPane implements Component {
     this.refresh();
   }
 
-  render(width: number): string[] {
+  render(width: number): readonly string[] {
     // The native backend performs some synchronous first-use initialization.
     // Start it only after this first render has put Try It on screen, so the
     // model picker never looks stuck while the next model is being prepared.

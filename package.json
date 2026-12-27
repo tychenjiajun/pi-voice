@@ -1,6 +1,6 @@
 {
   "name": "@tychenjiajun/pi-voice",
-  "version": "0.9.8",
+  "version": "0.9.9",
   "description": "Speech-to-text for the Pi coding agent: press a shortcut and dictate — transcripts land directly in your chat. Local models (Whisper, Parakeet) or any OpenAI-compatible remote ASR endpoint, with compaction-style post-processing that strips fillers.",
   "type": "module",
   "license": "MIT",
@@ -64,8 +64,8 @@
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.11.0",
-    "@earendil-works/pi-tui": "^1.11.0",
+    "@earendil-works/pi-coding-agent": "^1.12.0",
+    "@earendil-works/pi-tui": "^1.12.0",
     "@huggingface/gguf": "^0.4.6",
     "@types/node": "^26.6.12",
     "typebox": "^1.4.12",
@@ -74,7 +74,7 @@
   "dependencies": {
     "@handy-computer/recorder": "0.2.2",
     "@huggingface/hub": "^2.19.0",
-    "openai": "^7.80.0",
+    "openai": "^7.82.1",
     "opencc-js": "^1.4.2",
     "transcribe-cpp": "^0.6.0"
   }

@@ -155,7 +155,7 @@ function promptText(
       set focused(value: boolean) {
         input.focused = value;
       },
-      render(width: number): string[] {
+      render(width: number): readonly string[] {
         return container
           .render(width)
           .map((line) => truncateToWidth(line, width, ""));
