@@ -82,6 +82,31 @@ function createOpenAITransport(config: OpenAIAsrSettings): {
   transport: AsrTransport;
   dispose: () => void;
 } {
+  if (process.env.PI_VOICE_ASR_FORMAT === "audio-transcriptions") {
+    const baseUrl = config.baseUrl.replace(/\/+$/, "");
+    return {
+      transport: async ({ dataUrl }, signal) => {
+        const wav = Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
+        const form = new FormData();
+        form.set("model", config.model);
+        form.set("file", new Blob([Uint8Array.from(wav)], { type: "audio/wav" }), "recording.wav");
+        const timeout = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+        const response = await fetch(`${baseUrl}/audio/transcriptions`, {
+          method: "POST",
+          body: form,
+          signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+          redirect: "error",
+        });
+        if (!response.ok) throw new Error(`POST /audio/transcriptions: HTTP ${response.status}`);
+        const result = (await response.json()) as { text?: unknown } | null;
+        if (typeof result?.text !== "string" || !result.text.trim()) {
+          throw new Error("the ASR endpoint returned an empty transcript");
+        }
+        return result.text;
+      },
+      dispose: () => undefined,
+    };
+  }
   const apiKey = process.env[config.apiKeyEnv]?.trim();
   if (!apiKey) {
     throw new Error(
